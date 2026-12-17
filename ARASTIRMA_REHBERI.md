@@ -40,21 +40,22 @@ Her öğrencinin görev listesi ve yapay zekâsına vereceği prompt kendi klas�
 
 | Bölüm | Sorumlu (ana) | Destek | Durum (başlamadı / sürüyor / bitti) |
 |---|---|---|---|
-| Problem kanıtı, kavramlar (Bölüm 2, 4.4) | kahve | | |
-| Literatür taraması ve özgünlük (Bölüm 4) | kahve | | |
+| Problem kanıtı, kavramlar (Bölüm 2, 4.4) | kahve | kae (haber ve kurum taraması) | |
+| Literatür taraması ve özgünlük (Bölüm 4) | kahve | kae (ad havuzu, yapay zekâ çapraz sorgusu) | |
+| Kaynak avcılığı ve görsel arşiv (`kae/1-yazili-kaynaklar`, `kae/2-gorsel-arsiv`) | kae | | |
 | Örneklem ve saha planı (Bölüm 6) | kae | kahve, mret | |
 | Saha görüşmeleri (Bölüm 6–7) | kae | mret (oya kaydı) | |
 | İzinler ve onam formları (Bölüm 10) | kae | | |
 | Dökümler ve şifreli arşiv | kae | | |
 | Fotoğraf ve oya kayıtları (Bölüm 9) | mret | kae | |
-| Dil ve ad analizi (Bölüm 8.1) | mret | kahve (kaynak) | |
-| Motif ve anlam analizi (Bölüm 8.2) | kae | mret (ikinci kodlayıcı) | |
+| Dil ve ad analizi (Bölüm 8.1) | mret | kahve (kaynak), kae (sözlük kontrolü) | |
+| Motif ve anlam analizi (Bölüm 8.2) | mret | kahve (ikinci kodlayıcı) | |
 | Kuşak karşılaştırması (Bölüm 8.3) | kae | | |
 | Dijital atlas (Bölüm 9) | mret | | |
 | Bulgular (Bölüm 11) | her bölümün analiz sorumlusu | | |
 | Sonuç, tartışma (Bölüm 12) | kahve | kae, mret | |
 | Rapor yazımı ve özet (Bölüm 14) | kahve | kae, mret | |
-| Poster ve sunum | mret | kahve, kae | |
+| Poster ve sunum | mret | kahve, kae (motif çizimleri, açık lisanslı görseller) | |
 
 Ekip bilgileri (en fazla 3 öğrenci, en fazla 1 danışman). **Bu depo herkese açıktır; gerçek ad, okul ve iletişim bilgisi buraya yazılmaz**, yalnızca TYBS/ARBİS'e girilir.
 
