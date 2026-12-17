@@ -3,4 +3,4 @@ description: "Sivas Oyalarında Saklı Kültürel Dil ve Semboller · TÜBİTAK 
 theme: jekyll-theme-cayman
 lang: tr
 exclude:
-  - gizli/
+  - araclar/
