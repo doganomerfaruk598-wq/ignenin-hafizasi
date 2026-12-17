@@ -20,6 +20,13 @@ gizli/*
 *.xlsx
 *.pdf
 
+# Uygulama: derleme sırasında oluşan klasörler
+uygulama/node_modules/
+uygulama/android/
+uygulama/www/veri/
+uygulama/package-lock.json
+*.apk
+
 # Office geçici dosyaları ve sistem dosyaları
 ~$*
 Thumbs.db
