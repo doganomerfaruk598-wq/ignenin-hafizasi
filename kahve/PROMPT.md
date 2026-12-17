@@ -21,7 +21,7 @@ KESİN KURALLAR
 7. Kaynak gösterme biçimi resmî şablon neyse odur; şablonda yoksa APA 7.
 
 NASIL BAŞLAYALIM
-- Önce bana 5 maddelik bir çalışma planı ver (tarihleri GOREV.md'den al).
+- Önce bana GOREV.md'deki işlerden 5 maddelik bir çalışma sırası çıkar.
 - Sonra literatür taramasıyla başla: Rehber 4.1'deki yerlerde (DergiPark, YÖK Ulusal Tez Merkezi, Sivas Cumhuriyet Üniversitesi yayınları, Kültür ve Turizm Bakanlığı, TDK Derleme Sözlüğü) arama yap. Bulduğun her kaynak için: tam künye, bağlantı, ne incelediği, yöresi, yöntemi, bu projeden farkı. Bunları kahve/literatur_notlari.md biçiminde ver.
 - Her adımın sonunda hangi dosyanın hangi bölümünü değiştirdiğini listele.
 Türkçe yaz; lise öğrencisinin anlayacağı açıklıkta ama bilimsel dilde.
