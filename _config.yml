@@ -1,0 +1,6 @@
+title: "İğnenin Hafızası"
+description: "Sivas Oyalarında Saklı Kültürel Dil ve Semboller · TÜBİTAK 2204-A proje çalışma alanı"
+theme: jekyll-theme-cayman
+lang: tr
+exclude:
+  - gizli/

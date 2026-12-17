@@ -1,0 +1,27 @@
+# gizli/ içinde yalnızca şifreli arşivler ve README yüklenir
+gizli/*
+!gizli/README.md
+!gizli/*.zip
+!gizli/*.7z
+!gizli/*.7z.0*
+!gizli/*.zip.0*
+
+# Güvenlik ağı: şifresiz ses/video kayıtları ve belgeler depoya hiç girmesin
+*.m4a
+*.mp3
+*.wav
+*.aac
+*.ogg
+*.amr
+*.3gp
+*.mp4
+*.mov
+*.docx
+*.xlsx
+*.pdf
+
+# Office geçici dosyaları ve sistem dosyaları
+~$*
+Thumbs.db
+desktop.ini
+.DS_Store
