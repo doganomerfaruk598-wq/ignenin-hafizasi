@@ -1,5 +1,7 @@
 # Sunum taslağı (en fazla 10 dakika)
 
+> **Slaytlar:** [`rapor/sunum.pptx`](../rapor/sunum.pptx). Süreler ve konuşma notları slaytların not bölümünde. Jüri soruları bu sayfada.
+
 > 🤖 **Yapay zekâ taslağı** (Claude, 23 Aralık 2026). mret okuyup kendi cümleleriyle düzeltecek; rapordaki yapay zekâ beyanına yazılacak.
 >
 > Kural: slayt başına en fazla 8 satır, animasyon yok (Rehber 14.2). Boşluklar gerçek bulgularla doldurulur.

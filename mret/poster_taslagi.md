@@ -1,5 +1,7 @@
 # Poster taslağı
 
+> **Güncel dosya:** [`rapor/poster.pptx`](../rapor/poster.pptx). Yerleşim, 2027 Proje Rehberi s. 49'daki örneğe göre (385 × 120 cm) yeniden yapıldı. Bu sayfadaki yerleşim eskidir; içerik notları ve baskı listesi geçerlidir.
+
 > 🤖 **Yapay zekâ taslağı** (Claude, 23 Aralık 2026). mret okuyup kendi cümleleriyle düzeltecek; rapordaki yapay zekâ beyanına yazılacak.
 >
 > Boşluklar (___) gerçek bulgularla doldurulur. Bulgu yoksa o kutu postere girmez.

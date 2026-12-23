@@ -15,35 +15,36 @@
   --cizgi: #e2d8c6;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--zemin); color: var(--yazi); font: 17px/1.5 Georgia, "Times New Roman", serif; }
+body { margin: 0; background: var(--zemin); color: var(--yazi); font: 1.0625rem/1.5 Georgia, "Times New Roman", serif; }
 a { color: var(--kiremit); }
 header { background: var(--kiremit); color: #fff; padding: 20px 16px; }
 header > div, main, footer { max-width: 1040px; margin: 0 auto; }
-header h1 { margin: 0; font-size: 26px; line-height: 1.25; }
+header h1 { margin: 0; font-size: 1.625rem; line-height: 1.25; }
 header p { margin: 4px 0 0; }
 main { padding: 16px; }
 .suzgec { display: grid; gap: 12px; grid-template-columns: 2fr 1fr 1fr; }
-.suzgec label { font-size: 15px; color: var(--soluk); }
+.suzgec label { font-size: 1rem; color: var(--soluk); }
 .suzgec input, .suzgec select {
   display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 8px 10px;
-  font: inherit; font-size: 16px; color: var(--yazi);
+  font: inherit; font-size: 1.0625rem; color: var(--yazi);
   background: var(--kart); border: 1px solid var(--soluk); border-radius: 6px;
 }
 :focus-visible { outline: 3px solid var(--yazi); outline-offset: 2px; }
 #sayac { margin: 16px 0; }
 #liste { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); align-items: start; }
-article { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 8px; overflow: hidden; }
-article .foto { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+article { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+article .foto { order: -1; flex: none; display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .icerik { padding: 14px; overflow-wrap: anywhere; }
 .ust { display: flex; gap: 10px; justify-content: space-between; align-items: start; }
-.ust h2 { margin: 0; font-size: 21px; line-height: 1.25; }
-.cizim { width: 52px; height: 52px; object-fit: contain; flex: none; }
+.ust h2 { margin: 0; font-size: 1.3125rem; line-height: 1.25; }
+.cizim { width: 96px; height: 96px; object-fit: contain; flex: none; }
 .yer { margin: 4px 0 10px; color: var(--soluk); }
 dl { margin: 0; }
-dt { font-size: 15px; color: var(--soluk); }
+dt { font-size: 1rem; color: var(--soluk); }
 dd { margin: 0 0 10px; white-space: pre-line; }
-.kaynak { margin: 0; font-size: 15px; color: var(--soluk); }
-footer { padding: 8px 16px 32px; font-size: 15px; color: var(--soluk); }
+.kaynak { margin: 0; font-size: 1rem; color: var(--soluk); }
+footer { padding: 8px 16px 32px; font-size: 1rem; color: var(--soluk); }
+footer a { display: block; width: fit-content; padding: 12px 0; }
 @media (max-width: 620px) {
   .suzgec { grid-template-columns: 1fr 1fr; }
   .suzgec label:first-child { grid-column: 1 / -1; }
@@ -57,12 +58,12 @@ footer { padding: 8px 16px 32px; font-size: 15px; color: var(--soluk); }
 </div></header>
 
 <main>
-  <div class="suzgec">
+  <div class="suzgec" role="search">
     <label>Ara <input id="ara" type="search" placeholder="Ad, anlam ya da motif"></label>
     <label>İlçe <select id="ilce"><option value="">Bütün ilçeler</option></select></label>
     <label>Oya türü <select id="tur"><option value="">Bütün türler</option></select></label>
   </div>
-  <p id="sayac" role="status">Kayıtlar yükleniyor…</p>
+  <p id="sayac" role="status" tabindex="-1">Kayıtlar yükleniyor…</p>
   <div id="liste"></div>
 </main>
 
@@ -85,6 +86,9 @@ function csvOku(metin) {
   const satirlar = [];
   let satir = [], hucre = '', tirnakta = false;
   metin = metin.replace(/^\uFEFF/, '');
+  // Türkçe Excel sütunları noktalı virgülle ayırır; başlık satırına bakıp hangisi olduğunu bulur.
+  const ilkSatir = metin.split('\n', 1)[0];
+  const ayrac = ilkSatir.includes(';') && !ilkSatir.includes(',') ? ';' : ',';
   for (let i = 0; i < metin.length; i++) {
     const h = metin[i];
     if (tirnakta) {
@@ -92,7 +96,7 @@ function csvOku(metin) {
       else if (h === '"') tirnakta = false;
       else hucre += h;
     } else if (h === '"') tirnakta = true;
-    else if (h === ',') { satir.push(hucre); hucre = ''; }
+    else if (h === ayrac) { satir.push(hucre); hucre = ''; }
     else if (h === '\n') { satir.push(hucre); satirlar.push(satir); satir = []; hucre = ''; }
     else if (h !== '\r') hucre += h;
   }
@@ -124,11 +128,12 @@ function resimEkle(ust, adres, aciklama, sinif) {
 function kart(o) {
   const k = document.createElement('article');
   const foto = (o.fotograf_dosyasi || '').split(/[;,]/)[0].trim();
-  if (foto) resimEkle(k, FOTOGRAFLAR + encodeURIComponent(foto), o.yoresel_ad + ' fotoğrafı', 'foto');
 
   const ic = ekle(k, 'div', '', 'icerik');
   const ust = ekle(ic, 'div', '', 'ust');
   ekle(ust, 'h2', o.yoresel_ad);
+  // Fotoğraf ekranda üstte durur, ama ekran okuyucu önce adı okusun diye başlıktan sonra eklenir.
+  if (foto) resimEkle(k, FOTOGRAFLAR + encodeURIComponent(foto), o.yoresel_ad + ' fotoğrafı', 'foto');
   resimEkle(ust, CIZIMLER + encodeURIComponent(o.oya_kodu) + '_cizim.png', o.yoresel_ad + ' motif çizimi', 'cizim');
   ekle(ic, 'p', [o.ilce, o.oya_turu].filter(Boolean).join(', '), 'yer');
 
@@ -141,6 +146,8 @@ function kart(o) {
   ekle(ic, 'p', [o.oya_kodu, kisi].filter(Boolean).join(', '), 'kaynak');
   return k;
 }
+
+const suzgecKapat = kapali => ['ara', 'ilce', 'tur'].forEach(k => { bul(k).disabled = kapali; });
 
 // 5. Süzgeçlere uyan kartları gösterir.
 function goster() {
@@ -167,9 +174,12 @@ fetch(TABLO, { cache: 'no-store' })
     secenekleriDoldur('ilce', 'ilce');
     secenekleriDoldur('tur', 'oya_turu');
     ['ara', 'ilce', 'tur'].forEach(k => bul(k).addEventListener('input', goster));
+    // Telefonda Enter'a basınca klavye kapansın, sonuç sayısı görünsün.
+    bul('ara').addEventListener('keydown', e => { if (e.key === 'Enter') bul('sayac').focus(); });
+    suzgecKapat(!oyalar.length);
     goster();
   })
-  .catch(() => { bul('sayac').textContent = 'Oya tablosu okunamadı. İnternet bağlantınızı denetleyip sayfayı yenileyin.'; });
+  .catch(() => { suzgecKapat(true); bul('sayac').textContent = 'Oya tablosu okunamadı. İnternet bağlantınızı denetleyip sayfayı yenileyin.'; });
 </script>
 </body>
 </html>

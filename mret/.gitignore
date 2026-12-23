@@ -1,0 +1,8 @@
+# Betiğin çıktıları yayın izni olmayan adları içerebilir; depoya girmez
+analiz-sonucu.md
+rapor-tablolari.html
+# Dökümler ve tam kayıt tabloları yalnızca gizli arşivde durur
+tum-kayitlar*.csv
+*.txt
+*.srt
+*.vtt

@@ -9,8 +9,9 @@
 2. Anlamlı bölümleri aşağıdaki kodlarla işaretle. Listede olmayan anlam için yeni kod aç.
 3. kahve, dökümlerin en az %20'sini **senin kodlarını görmeden** kodlar.
 4. İki kodu `mret/kodlama-karsilastirma.csv` tablosuna yan yana yaz ve `mret\analiz.ps1` çalıştır.
-5. Ayrıldığınız bölümleri konuş, ortak kararı `uzlasilan_kod` sütununa yaz. Uyuşma oranı konuşmadan **önceki** kodlarla hesaplanır.
-6. Benzer kodları temada birleştir, sonra her temayı tanımla ve adlandır. En az 2 katılımcıda geçmeyen anlam "tekil anlatı" olarak ayrı verilir.
+5. Her anlamlı bölümü `mret/tema-kodlari.csv` tablosuna gir: görüşme kodu, kod, tema. Betik her temada kaç kişi olduğunu sayar.
+6. Ayrıldığınız bölümleri konuş, ortak kararı `uzlasilan_kod` sütununa yaz. Uyuşma oranı konuşmadan **önceki** kodlarla hesaplanır.
+7. Benzer kodları temada birleştir, sonra her temayı tanımla ve adlandır. En az 2 katılımcıda geçmeyen anlam "tekil anlatı" olarak ayrı verilir.
 
 ## Kod tablosu
 
