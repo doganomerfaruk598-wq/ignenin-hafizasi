@@ -31,7 +31,7 @@ Oyalar yalnızca geleneksel el sanatı olarak değil, bir **kültürel dil** ola
 | [Atlas verisi](atlas/README.md) | Dijital atlas tablosu ve fotoğraflar |
 | [Gizli arşiv kuralları](gizli/README.md) | Kişisel verilerin şifreli zip ile saklanması |
 | [Nasıl birlikte çalışırız?](KATKI.md) | Tarayıcıdan düzenleme ve yükleme |
-| [kahve](kahve/GOREV.md) · [kae](kae/GOREV.md) · [mret](mret/GOREV.md) | Ekip üyelerinin görev listeleri ve yapay zekâ promptları (`PROMPT.md`) |
+| [kahve](kahve/GOREV.md) · [mret](mret/GOREV.md) | Ekip üyelerinin görev listeleri ve yapay zekâ promptları (`PROMPT.md`) |
 | `araclar/sifrele.ps1`, `araclar/coz.ps1` | Gizli dosyaları AES-256 şifreli zip yapma ve açma (7-Zip gerekir) |
 
 > Bu depo herkese açıktır. Kişisel veriler (adlar, ses kayıtları, kişi fotoğrafları) yalnızca şifreli zip içinde tutulur. Şifre hiçbir yere yazılmaz.

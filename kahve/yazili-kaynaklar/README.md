@@ -1,11 +1,10 @@
-# kae · 1 · Yazılı kaynak araştırması
+# kahve · Yazılı kaynak araştırması
 
-Bu klasöre kae'nin **ücretsiz araçlarla** yaptığı yazılı kaynak taramalarının çıktıları konur. Tablolar Excel ya da Google E-Tablolar ile açılır; kaydederken **CSV UTF-8** seçilir. GitHub'da tarayıcıdan düzenlemek için: [KATKI.md](../../KATKI.md).
+Bu klasöre kahve'nin **ücretsiz araçlarla** yaptığı yazılı kaynak taramalarının çıktıları konur. Tablolar Excel ya da Google E-Tablolar ile açılır; kaydederken **CSV UTF-8** seçilir. GitHub'da tarayıcıdan düzenlemek için: [KATKI.md](../../KATKI.md).
 
 | Dosya | İçinde ne var | Kim kullanacak |
 |---|---|---|
-| [ad-havuzu.csv](ad-havuzu.csv) | Kaynaklarda **daha önce kayda geçmiş** oya adları | kae (sahada), mret (ad analizi), kahve (özgünlük) |
-| [sozluk-kontrolu.csv](sozluk-kontrolu.csv) | Her oya adının TDK sözlüklerindeki karşılığı | mret (Rehber 8.1) |
+| [ad-havuzu.csv](ad-havuzu.csv) | Kaynaklarda **daha önce kayda geçmiş** oya adları | kahve (sahada, özgünlük), mret (ad analizi) |
 | [turku-mani-deyim.csv](turku-mani-deyim.csv) | İçinde oya geçen türkü, mani, deyim, atasözü | kahve (tartışma), mret (sunum) |
 | [haber-ve-kurum.csv](haber-ve-kurum.csv) | Oyacılığın bugünkü durumuna dair haber, kurs, kurum yayını | kahve (Rehber 2.1, problemin kanıtı) |
 | [yapay-zeka-capraz-sorgu.md](yapay-zeka-capraz-sorgu.md) | Aynı sorunun birkaç yapay zekâya sorulması ve iddiaların tek tek doğrulanması | kahve |

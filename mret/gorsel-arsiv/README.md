@@ -1,13 +1,13 @@
-# kae · 2 · Görsel arşiv
+# mret · Görsel arşiv
 
-Bu klasöre kae'nin topladığı görseller ve görsel kaynak listeleri konur.
+Bu klasöre mret'in topladığı görseller ve görsel kaynak listeleri konur.
 
 | Dosya / klasör | İçinde ne var | Kim kullanacak |
 |---|---|---|
 | [gorsel-kaynaklar.csv](gorsel-kaynaklar.csv) | Müze ve dijital koleksiyonlarda bulunan oya görsellerinin listesi ve lisansları | kahve (literatür), mret (poster) |
 | [benzer-motif.csv](benzer-motif.csv) | Sahadaki oyalara benzeyen motiflerin başka yörelerde/ülkelerde bulunduğu yerler | mret (AS2, tartışma) |
 | `acik-lisansli/` | **Yalnızca** açık lisanslı (CC0, CC BY, CC BY-SA, kamu malı) indirilen görseller | mret (poster, sunum) |
-| `motif-cizimleri/` | kae'nin **kendi çizdiği** motif çizimleri (atlas simgeleri, poster) | mret (atlas, poster) |
+| `motif-cizimleri/` | mret'in **kendi çizdiği** motif çizimleri (atlas simgeleri, poster) | mret (atlas, poster) |
 
 ## Telif kuralı (çok önemli)
 Bu depo herkese açıktır. Başkasının fotoğrafını izinsiz yüklemek telif ihlalidir.
