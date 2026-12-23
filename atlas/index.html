@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sivas Oyaları Dijital Kültür Atlası</title>
+<style>
+/* Renkler Android uygulamasıyla aynıdır (uygulama/www/stil.css) */
+:root {
+  --zemin: #f6f0e4;
+  --kart: #fffdf8;
+  --yazi: #2b2420;
+  --soluk: #6f645b;
+  --kiremit: #a8442a;
+  --cizgi: #e2d8c6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--zemin); color: var(--yazi); font: 17px/1.5 Georgia, "Times New Roman", serif; }
+a { color: var(--kiremit); }
+header { background: var(--kiremit); color: #fff; padding: 20px 16px; }
+header > div, main, footer { max-width: 1040px; margin: 0 auto; }
+header h1 { margin: 0; font-size: 26px; line-height: 1.25; }
+header p { margin: 4px 0 0; }
+main { padding: 16px; }
+.suzgec { display: grid; gap: 12px; grid-template-columns: 2fr 1fr 1fr; }
+.suzgec label { font-size: 15px; color: var(--soluk); }
+.suzgec input, .suzgec select {
+  display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 8px 10px;
+  font: inherit; font-size: 16px; color: var(--yazi);
+  background: var(--kart); border: 1px solid var(--soluk); border-radius: 6px;
+}
+:focus-visible { outline: 3px solid var(--yazi); outline-offset: 2px; }
+#sayac { margin: 16px 0; }
+#liste { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); align-items: start; }
+article { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 8px; overflow: hidden; }
+article .foto { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.icerik { padding: 14px; overflow-wrap: anywhere; }
+.ust { display: flex; gap: 10px; justify-content: space-between; align-items: start; }
+.ust h2 { margin: 0; font-size: 21px; line-height: 1.25; }
+.cizim { width: 52px; height: 52px; object-fit: contain; flex: none; }
+.yer { margin: 4px 0 10px; color: var(--soluk); }
+dl { margin: 0; }
+dt { font-size: 15px; color: var(--soluk); }
+dd { margin: 0 0 10px; white-space: pre-line; }
+.kaynak { margin: 0; font-size: 15px; color: var(--soluk); }
+footer { padding: 8px 16px 32px; font-size: 15px; color: var(--soluk); }
+@media (max-width: 620px) {
+  .suzgec { grid-template-columns: 1fr 1fr; }
+  .suzgec label:first-child { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<header><div>
+  <h1>Sivas Oyaları Dijital Kültür Atlası</h1>
+  <p>İğnenin Hafızası: Sivas Oyalarında Saklı Kültürel Dil ve Semboller</p>
+</div></header>
+
+<main>
+  <div class="suzgec">
+    <label>Ara <input id="ara" type="search" placeholder="Ad, anlam ya da motif"></label>
+    <label>İlçe <select id="ilce"><option value="">Bütün ilçeler</option></select></label>
+    <label>Oya türü <select id="tur"><option value="">Bütün türler</option></select></label>
+  </div>
+  <p id="sayac" role="status">Kayıtlar yükleniyor…</p>
+  <div id="liste"></div>
+</main>
+
+<footer>
+  <p>Atlasta yalnızca yayımlanmasına izin verilen kayıtlar yer alır. Bilgi veren kişiler kodla (K01, K02…) gösterilir.
+  <a href="../">Proje sayfası</a></p>
+</footer>
+
+<script>
+const TABLO = 'oya-kayit-sablonu.csv';
+const FOTOGRAFLAR = 'fotograflar/';
+const CIZIMLER = '../mret/gorsel-arsiv/motif-cizimleri/';
+
+const bul = kimlik => document.getElementById(kimlik);
+const kucuk = yazi => (yazi || '').toLocaleLowerCase('tr');
+let oyalar = [];
+
+// 1. CSV'yi okur. Tırnak içindeki virgülleri ve satır sonlarını korur.
+function csvOku(metin) {
+  const satirlar = [];
+  let satir = [], hucre = '', tirnakta = false;
+  metin = metin.replace(/^\uFEFF/, '');
+  for (let i = 0; i < metin.length; i++) {
+    const h = metin[i];
+    if (tirnakta) {
+      if (h === '"' && metin[i + 1] === '"') { hucre += '"'; i++; }
+      else if (h === '"') tirnakta = false;
+      else hucre += h;
+    } else if (h === '"') tirnakta = true;
+    else if (h === ',') { satir.push(hucre); hucre = ''; }
+    else if (h === '\n') { satir.push(hucre); satirlar.push(satir); satir = []; hucre = ''; }
+    else if (h !== '\r') hucre += h;
+  }
+  if (hucre || satir.length) { satir.push(hucre); satirlar.push(satir); }
+  const basliklar = (satirlar.shift() || []).map(b => b.trim());
+  return satirlar.map(s => Object.fromEntries(basliklar.map((b, i) => [b, (s[i] || '').trim()])));
+}
+
+// 2. Yayın izni "Evet" olmayan kaydı göstermez.
+const yayinlanabilir = o => o.oya_kodu && o.yoresel_ad && kucuk(o.yayin_izni) === 'evet';
+
+// 3. Sayfaya öğe ekler. Tablodaki yazı kod olarak değil, düz yazı olarak konur.
+function ekle(ust, etiket, yazi, sinif) {
+  const oge = document.createElement(etiket);
+  if (yazi) oge.textContent = yazi;
+  if (sinif) oge.className = sinif;
+  ust.append(oge);
+  return oge;
+}
+
+function resimEkle(ust, adres, aciklama, sinif) {
+  const img = ekle(ust, 'img', '', sinif);
+  img.alt = aciklama;
+  img.onerror = () => img.remove();   // dosya yoksa boş kutu bırakma
+  img.src = adres;
+}
+
+// 4. Bir oya için kart kurar.
+function kart(o) {
+  const k = document.createElement('article');
+  const foto = (o.fotograf_dosyasi || '').split(/[;,]/)[0].trim();
+  if (foto) resimEkle(k, FOTOGRAFLAR + encodeURIComponent(foto), o.yoresel_ad + ' fotoğrafı', 'foto');
+
+  const ic = ekle(k, 'div', '', 'icerik');
+  const ust = ekle(ic, 'div', '', 'ust');
+  ekle(ust, 'h2', o.yoresel_ad);
+  resimEkle(ust, CIZIMLER + encodeURIComponent(o.oya_kodu) + '_cizim.png', o.yoresel_ad + ' motif çizimi', 'cizim');
+  ekle(ic, 'p', [o.ilce, o.oya_turu].filter(Boolean).join(', '), 'yer');
+
+  const dl = ekle(ic, 'dl');
+  for (const [baslik, sutun] of [['Diğer adları', 'diger_adlari'], ['Motif', 'motif_tanimi'], ['Anlamı', 'bilinen_anlami'], ['Hikâyesi', 'hikayesi']]) {
+    if (o[sutun]) { ekle(dl, 'dt', baslik); ekle(dl, 'dd', o[sutun]); }
+  }
+  // Kaynak kişi yalnızca K01 biçimindeyse yazılır; yanlışlıkla girilmiş gerçek ad gösterilmez.
+  const kisi = /^K\d+$/.test(o.kaynak_kisi_kodu) ? 'Kaynak kişi ' + o.kaynak_kisi_kodu : '';
+  ekle(ic, 'p', [o.oya_kodu, kisi].filter(Boolean).join(', '), 'kaynak');
+  return k;
+}
+
+// 5. Süzgeçlere uyan kartları gösterir.
+function goster() {
+  const aranan = kucuk(bul('ara').value.trim()), ilce = bul('ilce').value, tur = bul('tur').value;
+  const sonuc = oyalar.filter(o =>
+    (!ilce || o.ilce === ilce) && (!tur || o.oya_turu === tur) &&
+    kucuk([o.yoresel_ad, o.diger_adlari, o.motif_tanimi, o.bilinen_anlami, o.hikayesi].join(' ')).includes(aranan));
+  bul('liste').replaceChildren(...sonuc.map(kart));
+  bul('sayac').textContent = !oyalar.length ? 'Henüz yayımlanmış kayıt yok. Saha görüşmeleri tamamlandıkça oyalar burada yer alacak.'
+    : !sonuc.length ? 'Bu seçime uyan oya yok. Aramayı ya da süzgeçleri değiştirin.'
+    : sonuc.length + ' oya';
+}
+
+function secenekleriDoldur(kimlik, sutun) {
+  [...new Set(oyalar.map(o => o[sutun]).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, 'tr'))
+    .forEach(d => bul(kimlik).add(new Option(d, d)));
+}
+
+fetch(TABLO, { cache: 'no-store' })
+  .then(c => { if (!c.ok) throw new Error(c.status); return c.text(); })
+  .then(metin => {
+    oyalar = csvOku(metin).filter(yayinlanabilir);
+    secenekleriDoldur('ilce', 'ilce');
+    secenekleriDoldur('tur', 'oya_turu');
+    ['ara', 'ilce', 'tur'].forEach(k => bul(k).addEventListener('input', goster));
+    goster();
+  })
+  .catch(() => { bul('sayac').textContent = 'Oya tablosu okunamadı. İnternet bağlantınızı denetleyip sayfayı yenileyin.'; });
+</script>
+</body>
+</html>
