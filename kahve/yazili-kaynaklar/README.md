@@ -19,5 +19,6 @@ Jüri "özgün katkınız ne?" diye sorduğunda en güçlü cevap budur.
 ## Kurallar
 - Her satırın bir **kaynağı ve bağlantısı** olur. Kaynaksız satır yazılmaz.
 - Yapay zekânın söylediği bir şey kaynak **değildir**. Yalnızca yapay zekânın gösterdiği kaynağı açıp okuduktan sonra `dogrulandi = evet` yazılır.
+- `dogrulandi = kısmen`: yapay zekâ kaynağı açıp adı o sayfada buldu, ama kahve henüz okumadı. kahve okuyunca `evet` yapar.
 - Kaynakta bulunamayan bilgi "bulunamadı" diye yazılır; tahmin yazılmaz.
 - Kişi adı (ad-soyad) yazılmaz. Haberde geçen usta adları bile yazılmaz; "70 yaşında oya ustası" gibi rol yazılır.
