@@ -24,7 +24,7 @@
 - Atlas tablosunu Google E-Tablolar'dan CSV olarak indirmek en güvenlisi. Türkçe Excel sütunları noktalı virgülle ayırabilir: atlas sayfası bunu okur, Android uygulaması okuyamaz. Yüklemeden önce dosyayı Not Defteri'nde açıp sütunların virgülle ayrıldığına bak.
 
 ## Android uygulaması (kahve ile konuşulacak)
-- Uygulama `kaynak_kisi_kodu` sütununda ne yazıyorsa gösteriyor. Atlas sayfası yalnızca K01 biçimini gösterir. Yanlışlıkla gerçek ad girilirse uygulamada görünür. Düzeltme yeri: `uygulama/www/uygulama.js`, "Kaynak kişi" satırı.
+- Uygulama artık `kaynak_kisi_kodu` sütununu yalnızca K01 biçimindeyse gösteriyor (`uygulama/www/uygulama.js`, `kisiKodu`). Tablo herkese açık olduğu için gerçek ad yine de hiçbir sütuna yazılmaz.
 - Tablonun tamamı APK'nın içine kopyalanıyor ve indirilen APK geri alınamıyor. İzinsiz kaydı tabloya hiç yazmamak bu yüzden önemli.
 
 ## Danışmana sorulacaklar

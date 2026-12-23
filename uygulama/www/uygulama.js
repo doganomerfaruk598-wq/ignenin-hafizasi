@@ -48,6 +48,11 @@ function yayinlanabilir(kayit) {
     (kayit.yayin_izni || '').toLocaleLowerCase('tr') === 'evet';
 }
 
+// Kaynak kişi yalnızca K01 biçimindeyse gösterilir; yanlışlıkla yazılmış gerçek ad gösterilmez.
+function kisiKodu(deger) {
+  return /^K\d+$/.test(deger || '') ? deger : '';
+}
+
 async function veriyiYukle() {
   const durum = document.getElementById('veri-durumu');
   let metin = null;
@@ -164,7 +169,7 @@ function oyaSayfasi(kod) {
       ${satir('Motif', o.motif_tanimi)}
       ${satir('Bilinen anlamı', o.bilinen_anlami)}
       ${o.hikayesi ? `<dt>Hikâyesi</dt><dd class="hikaye">${guvenli(o.hikayesi)}</dd>` : ''}
-      ${satir('Kaynak kişi', o.kaynak_kisi_kodu)}
+      ${satir('Kaynak kişi', kisiKodu(o.kaynak_kisi_kodu))}
       ${satir('Kayıt tarihi', o.kayit_tarihi)}
     </dl>`;
 }
