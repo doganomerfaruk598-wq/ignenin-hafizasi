@@ -33,5 +33,6 @@ Oyalar yalnızca geleneksel el sanatı olarak değil, bir **kültürel dil** ola
 | [Nasıl birlikte çalışırız?](KATKI.md) | Tarayıcıdan düzenleme ve yükleme |
 | [kahve](kahve/GOREV.md) · [mret](mret/GOREV.md) | Ekip üyelerinin görev listeleri ve yapay zekâ promptları (`PROMPT.md`) |
 | `araclar/sifrele.ps1`, `araclar/coz.ps1` | Gizli dosyaları AES-256 şifreli zip yapma ve açma (7-Zip gerekir) |
+| [Araçlar](ARACLAR.md) | Kurulu araçlar; yerel ses dökümü (`dokum.ps1`), fotoğraf konum temizleme (`exif-temizle.ps1`), atlas sitesi |
 
 > Bu depo herkese açıktır. Kişisel veriler (adlar, ses kayıtları, kişi fotoğrafları) yalnızca şifreli zip içinde tutulur. Şifre hiçbir yere yazılmaz.
